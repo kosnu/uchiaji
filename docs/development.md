@@ -2,24 +2,16 @@
 
 ## Codexでpstackを使う
 
-このリポジトリを開いたCodexで、目的に合ったスキルを `$` から選ぶ。リポジトリに含まれるためグローバルインストールは不要。
-
-| 何をしたいか | 呼び出すスキル |
-| --- | --- |
-| 依頼の境界を確認する、検証できる問いにする | `$in-your-own-words`、`$sharpen` |
-| 問題の捉え方を見直す | `$reframe` |
-| 保存や表示を支える状態の持ち方を考える | `$principle-model-the-domain` |
-| 小さく再現できる不具合を直す | `$tdd` |
-| テストが実装詳細に依存していないか、実際に動くかを確認する | `$principle-test-behavior-not-implementation`、`$principle-prove-it-works` |
-| 文書を推敲する | `$unslop` |
+このリポジトリを開いたCodexで、冒頭に `$poteto-mode` を付けて依頼する。手でスキルを順に選ぶのではなく、入口が依頼に応じて実行手順を選ぶ。課題ごとに単体のスキルを使ってもいい。
 
 ### 最初の練習
 
-1. `$sharpen 元レシピと自分版の切り替えで、現状の仕様と決めていないことを分けて。変更はせず、確認方法を一つ選んで。`
-2. `$principle-test-behavior-not-implementation その確認と既存のPlaywrightテストを見比べて。重複するならテストを増やさないで。`
-3. `$principle-prove-it-works 選んだ確認を実行し、結果と未確認事項を分けて。`
+- **調査**: `$poteto-mode 元レシピと自分版をどう保存・表示しているか、コードと既存テストを根拠に確認して。コードは変えないで。`
+- **試作**: `$poteto-mode スマホで元レシピと自分版を切り替えるUIを2案、使い捨ての試作で比較して。アプリ本体は変更しないで。`
 
-[snapshot: backnotprop/pstack](https://github.com/backnotprop/pstack/tree/0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c) のうち、確認したテキストとCodex用メタデータだけを `.agents/skills/` に固定した。[MITライセンス](pstack/LICENSE)を参照。全体モード、セットアップフック、自動更新、別サービスへの送信と有料モデルの利用は含めない。上流のスキルは差分を読んで必要なものだけ更新する。
+現時点の対象は調査と試作。うち味向けに範囲を限定した入口で、本家の全機能版ではない。機能実装や自動マージを行う手順は有効にしていない。
+
+[snapshot: backnotprop/pstack](https://github.com/backnotprop/pstack/tree/0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c) のうち、確認したスキルと2つの手順書、Codex用メタデータを `.agents/skills/` に固定した。[MITライセンス](pstack/LICENSE)を参照。上流の全体モード、セットアップフック、自動更新、別サービスへの送信と有料モデルの利用は含めない。上流のスキルは差分を読んで必要なものだけ更新する。
 
 ## フロントエンド
 
