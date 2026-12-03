@@ -18,7 +18,8 @@ pnpm dev
 ## 確認
 
 ```sh
-pnpm build
 pnpm exec playwright install chromium
-pnpm test
+pnpm verify
 ```
+
+Codexでのpstack利用とFE構成は[開発ガイド](docs/development.md)を参照。
