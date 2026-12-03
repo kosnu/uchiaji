@@ -24,7 +24,7 @@
 
 ### UIとスタイル
 
-ボタンやフォームは標準HTMLを使う。ダイアログや検索付きの選択など、キーボード操作やフォーカス管理が複雑な部品に限り [Base UI](https://base-ui.com/react/overview/about) を使う。Radix UIは使わない。スマホで入力を伴う部品はソフトキーボード表示中も確かめる。
+UIコンポーネントの第一選択は [Base UI](https://base-ui.com/react/overview/about)。ボタンやフォーム部品も含め、対応する部品があればまず Base UI を使う。見出しやレイアウト、対応する部品がない要素は標準HTMLで構成する。Radix UIは使わない。スマホで入力を伴う部品はソフトキーボード表示中も確かめる。
 
 スタイルは CSS Modules で部品に閉じ、色や余白の共通値はCSS変数に置く。必要な箇所で OKLCH、コンテナクエリ、[@starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style) などの標準機能を使う。
 
