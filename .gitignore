@@ -4,3 +4,7 @@
 /playwright-report/
 .DS_Store
 .env*
+
+# Machine-local installation of the pinned pstack bundle.
+/.agents/skills/pstack/
+/.agents/.pstack-setup.*/
