@@ -22,4 +22,10 @@
 - `pnpm verify`: 型チェック・本番ビルド後、その成果物をブラウザで検証。
 - `pnpm test`: ビルド済みの成果物だけをブラウザで再確認。
 
-次にUIを変えるときは、標準のHTML/CSSで足りるかを先に見る。たとえばレシピと自分版を切り替える遷移では [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition) を比較できる。動きを減らす設定や非対応ブラウザでも操作は変えない。UIの新機能・アニメーション自体はこのセットアップに含めない。
+### UIとスタイル
+
+ボタンやフォームは標準HTMLを使う。ダイアログや検索付きの選択など、キーボード操作やフォーカス管理が複雑な部品に限り [Base UI](https://base-ui.com/react/overview/about) を使う。Radix UIは使わない。スマホで入力を伴う部品はソフトキーボード表示中も確かめる。
+
+スタイルは CSS Modules で部品に閉じ、色や余白の共通値はCSS変数に置く。必要な箇所で OKLCH、コンテナクエリ、[@starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style) などの標準機能を使う。
+
+最初の試作は元レシピと自分版の切り替え。スマホで「その場で切り替える」と「別画面として見せる」を比較し、迷わず元に戻れる方を選ぶ。動きが役に立つ場合だけ [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition) を試す。動きを減らす設定や非対応ブラウザでも同じ操作ができること。本番の画面変更やUI依存の追加は、試作で必要性を確認してから。
