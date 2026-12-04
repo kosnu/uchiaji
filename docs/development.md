@@ -23,10 +23,16 @@ Codexでこのリポジトリを開き、`$` メニューから `pstack:poteto-m
 - `pnpm verify`: 型チェック・本番ビルド後、その成果物をブラウザで検証。
 - `pnpm test`: ビルド済みの成果物だけをブラウザで再確認。
 
+### コードの置き場所
+
+- `src/main.tsx` はReactの起動、`src/app/` は画面の組み立てと全体テーマを担当する。
+- 画面固有の部品、スタイル、入出力は `src/pages/<画面名>/` にまとめる。今のレシピ画面は `pages/recipe/`。
+- 複数画面で使う操作が生まれたら `features/`、共有するレシピの型や保存処理は `entities/recipe/` に切り出す。特定の画面や機能を知らない共通部品だけを `shared/` に置く。使い道ができるまで層は作らない。
+
 ### UIとスタイル
 
 UIコンポーネントの第一選択は [Base UI](https://base-ui.com/react/overview/about)。ボタンやフォーム部品も含め、対応する部品があればまず Base UI を使う。見出しやレイアウト、対応する部品がない要素は標準HTMLで構成する。Radix UIは使わない。既存の画面では Base UI の `Button` と `Input` を使い、複数行は標準の `textarea` を使う。スマホで入力を伴う部品はソフトキーボード表示中も確かめる。
 
-スタイルは CSS Modules で部品に閉じ、色や余白の共通値は `src/theme.css` のCSS変数に置く。必要な箇所で OKLCH、コンテナクエリ、[@starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style) などの標準機能を使う。
+スタイルは CSS Modules で部品に閉じ、色や余白の共通値は `src/app/theme.css` のCSS変数に置く。必要な箇所で OKLCH、コンテナクエリ、[@starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style) などの標準機能を使う。
 
 次の試作は元レシピと自分版の切り替え。スマホで「その場で切り替える」と「別画面として見せる」を比較し、迷わず元に戻れる方を選ぶ。動きが役に立つ場合だけ [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition) を試す。動きを減らす設定や非対応ブラウザでも同じ操作ができること。切り替え方の変更は、試作で必要性を確認してから。
