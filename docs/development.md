@@ -25,8 +25,8 @@ Codexでこのリポジトリを開き、`$` メニューから `pstack:poteto-m
 
 ### UIとスタイル
 
-UIコンポーネントの第一選択は [Base UI](https://base-ui.com/react/overview/about)。ボタンやフォーム部品も含め、対応する部品があればまず Base UI を使う。見出しやレイアウト、対応する部品がない要素は標準HTMLで構成する。Radix UIは使わない。スマホで入力を伴う部品はソフトキーボード表示中も確かめる。
+UIコンポーネントの第一選択は [Base UI](https://base-ui.com/react/overview/about)。ボタンやフォーム部品も含め、対応する部品があればまず Base UI を使う。見出しやレイアウト、対応する部品がない要素は標準HTMLで構成する。Radix UIは使わない。既存の画面では Base UI の `Button` と `Input` を使い、複数行は標準の `textarea` を使う。スマホで入力を伴う部品はソフトキーボード表示中も確かめる。
 
-スタイルは CSS Modules で部品に閉じ、色や余白の共通値はCSS変数に置く。必要な箇所で OKLCH、コンテナクエリ、[@starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style) などの標準機能を使う。
+スタイルは CSS Modules で部品に閉じ、色や余白の共通値は `src/theme.css` のCSS変数に置く。必要な箇所で OKLCH、コンテナクエリ、[@starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style) などの標準機能を使う。
 
-最初の試作は元レシピと自分版の切り替え。スマホで「その場で切り替える」と「別画面として見せる」を比較し、迷わず元に戻れる方を選ぶ。動きが役に立つ場合だけ [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition) を試す。動きを減らす設定や非対応ブラウザでも同じ操作ができること。本番の画面変更やUI依存の追加は、試作で必要性を確認してから。
+次の試作は元レシピと自分版の切り替え。スマホで「その場で切り替える」と「別画面として見せる」を比較し、迷わず元に戻れる方を選ぶ。動きが役に立つ場合だけ [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition) を試す。動きを減らす設定や非対応ブラウザでも同じ操作ができること。切り替え方の変更は、試作で必要性を確認してから。

@@ -1,6 +1,9 @@
+import { Button } from '@base-ui/react/button'
+import { Input } from '@base-ui/react/input'
 import { useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import './style.css'
+import './theme.css'
+import styles from './Recipe.module.css'
 
 type Preparation = { ingredients: string; steps: string }
 type Recipe = { title: string; original: Preparation; personal?: Preparation }
@@ -58,12 +61,12 @@ function RecipeForm({ recipe, save, cancel }: {
 
   return (
     <form onSubmit={submit} onInput={(event) => { const field = event.target; if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity('') }}>
-      {!recipe && <label>料理名<input name="title" required maxLength={100} /></label>}
-      <label>材料・分量<textarea name="ingredients" required rows={4} defaultValue={preparation?.ingredients} /></label>
-      <label>作り方<textarea name="steps" required rows={4} defaultValue={preparation?.steps} /></label>
-      <div className="actions">
-        {recipe && <button className="secondary" type="button" onClick={cancel}>キャンセル</button>}
-        <button>{recipe ? '自分版を保存' : 'レシピを登録'}</button>
+      {!recipe && <label className={styles.field}>料理名<Input className={styles.control} name="title" required maxLength={100} /></label>}
+      <label className={styles.field}>材料・分量<textarea className={styles.control} name="ingredients" required rows={4} defaultValue={preparation?.ingredients} /></label>
+      <label className={styles.field}>作り方<textarea className={styles.control} name="steps" required rows={4} defaultValue={preparation?.steps} /></label>
+      <div className={styles.actions}>
+        {recipe && <Button className={styles.secondary} type="button" onClick={cancel}>キャンセル</Button>}
+        <Button className={styles.button} type="submit">{recipe ? '自分版を保存' : 'レシピを登録'}</Button>
       </div>
     </form>
   )
@@ -95,15 +98,15 @@ function App() {
   const displayed = showingPersonal ? recipe?.personal : recipe?.original
 
   return (
-    <main>
-      <header>
-        <span className="eyebrow">わたしのレシピ帳</span>
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <span className={styles.eyebrow}>わたしのレシピ帳</span>
         <h1>うち味</h1>
         <p>今日のひと工夫を、うちの定番に。</p>
       </header>
-      <p className="sr-only" role="status">{announcement}</p>
-      {error && <p role="alert" className="error">{error}</p>}
-      <section className="paper" aria-labelledby="recipe-heading">
+      <p className={styles.status} role="status">{announcement}</p>
+      {error && <p role="alert" className={styles.error}>{error}</p>}
+      <section className={styles.paper} aria-labelledby="recipe-heading">
         {!recipe || editing ? (
           <>
             <h2 id="recipe-heading">{recipe ? '自分版を作る' : '最初のレシピを登録'}</h2>
@@ -112,26 +115,26 @@ function App() {
           </>
         ) : (
           <>
-            <span className="badge">{showingPersonal ? '自分版' : '元のレシピ'}</span>
+            <span className={styles.badge}>{showingPersonal ? '自分版' : '元のレシピ'}</span>
             <h2 id="recipe-heading">{recipe.title}</h2>
             <h3>材料・分量</h3>
-            <p className="lines">{displayed?.ingredients}</p>
+            <p className={styles.lines}>{displayed?.ingredients}</p>
             <h3>作り方</h3>
-            <p className="lines">{displayed?.steps}</p>
-            <div className="actions">
+            <p className={styles.lines}>{displayed?.steps}</p>
+            <div className={styles.actions}>
               {recipe.personal && (
-                <button type="button" className="secondary" onClick={() => setShowOriginal(!showOriginal)}>
+                <Button type="button" className={styles.secondary} onClick={() => setShowOriginal(!showOriginal)}>
                   {showOriginal ? '自分版を見る' : '元のレシピを見る'}
-                </button>
+                </Button>
               )}
-              <button type="button" onClick={() => { setEditing(true); setAnnouncement('') }}>
+              <Button className={styles.button} type="button" onClick={() => { setEditing(true); setAnnouncement('') }}>
                 {recipe.personal ? '自分版を編集' : '自分版を作る'}
-              </button>
+              </Button>
             </div>
           </>
         )}
       </section>
-      <footer>レシピはこのブラウザだけに保存されます。</footer>
+      <footer className={styles.footer}>レシピはこのブラウザだけに保存されます。</footer>
     </main>
   )
 }
