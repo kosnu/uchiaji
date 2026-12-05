@@ -2,7 +2,7 @@
 
 ## Codexでpstackを使う
 
-チェックアウトごとに、リポジトリ内で最初の1回だけ実行する。
+Codexデスクトップで新しいworktreeを作るときは、ローカル環境 `uchiaji` を選ぶとpstackが自動で入る。既存のworktreeや通常のcloneでCodex CLIを使う場合は、起動前にリポジトリ内で一度だけセットアップする。
 
 ```sh
 pnpm setup:pstack
