@@ -1,0 +1,5 @@
+version = 1
+name = "uchiaji"
+
+[setup]
+script = "sh scripts/setup-pstack.sh"
