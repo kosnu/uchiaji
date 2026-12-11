@@ -17,7 +17,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@babel/core": "7.29.17",
+    "@babel/core": "8.1.7",
     "@playwright/test": "1.65.2",
     "@rolldown/plugin-babel": "0.3.2",
     "@types/react": "19.3.3",
