@@ -15,6 +15,12 @@
   "platformAutomerge": false,
   "packageRules": [
     {
+      "matchDatasources": [
+        "npm"
+      ],
+      "minimumReleaseAge": "1 day"
+    },
+    {
       "matchManagers": [
         "npm"
       ],
